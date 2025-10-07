@@ -1,0 +1,77 @@
+#include <iostream>
+#include <chrono>
+#include <fstream>
+#include <vector>
+
+#define SIZEMAX 100000
+
+using namespace std;
+
+ofstream file("BestQuickSortTime.csv", ios::out);
+
+auto time1 = std::chrono::high_resolution_clock::now();
+unsigned long long GetTime()
+{
+    auto new_time = std::chrono::high_resolution_clock::now();
+    unsigned long long result = (new_time-time1).count();
+    time1=new_time;
+    return result;
+} //time_function
+
+void qsortRecursive(unsigned arr[SIZEMAX], unsigned n)
+{
+    if (n <= 1) return;
+
+    unsigned q = 0;
+    unsigned w= n - 1;
+    unsigned mid = arr[n/2];
+
+    do {
+        while(arr[q]<mid)
+        {
+            q++;
+        }
+        while(arr[w]>mid)
+        {
+            w--;
+        }
+
+        if (q<=w) {
+            unsigned mipt= arr[q];
+            arr[q]= arr[w];
+            arr[w] = mipt;
+
+            q++;
+            w--;
+        }
+    } while (q<=w);
+
+    if (w>0)
+    {
+        qsortRecursive(arr, w+1);
+    }
+
+    if (q<n)
+    {
+        qsortRecursive(&arr[q], n - q);
+    }
+}
+
+int main()
+{
+unsigned m[SIZEMAX];
+
+for (unsigned i = 0; i< SIZEMAX; i++)
+{
+    m[i]=i;
+}
+
+    for (unsigned n = 10; n < SIZEMAX; n *= 2)
+    {
+        cout << n << '\n' << flush;
+        GetTime();
+        qsortRecursive(m, n);
+        file << n << " " << GetTime() << endl;
+    }
+
+ }

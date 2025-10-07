@@ -1,0 +1,24 @@
+
+
+    int arr[L] = {4, 2, 5, 2, 1, 0, 3, 8, 0, 1}; //Исходный массив
+    cout << "Initial:" << endl;
+    for (int i = 0; i < L; i++)
+        cout<< arr[i] << " "; \\необязательно, показывает исходный массив
+
+    cout << endl << "Sorting..." << endl;
+    for (int i = 0; i < L - 1; i++)   //Вложенные циклы
+    {
+        for (int j = 0; j < L - i - 1; j++)
+            if (arr[j] > arr[j + 1])    //Меняем местами, если выполнено условие
+            {
+                int tmp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = tmp;
+            }
+        for (int i = 0; i < L; i++) //Выводим промежуточный результат.
+            cout << arr[i] << " ";
+        cout << endl; \\тоже не нужно
+    }
+    cout << "Finaly:" << endl;
+    for (int i = 0; i < L; i++) //Окончательно.
+        cout<< arr[i] << " ";

@@ -35,11 +35,11 @@ ind3 = [13600
 
 plt.figure(figsize=(10, 6))
 
-plt.plot(x, ind1, label='NormSort', marker='o')
-plt.plot(x, ind2, label='BestSort', marker='s') 
-plt.plot(x, ind3, label='WorstSort', marker='^')
+plt.plot(x, ind1, label='NormQuickSort', marker='o')
+plt.plot(x, ind2, label='BestQuickSort', marker='s') 
+plt.plot(x, ind3, label='WorstQuickSort', marker='^')
 
-plt.title('График к заданию 2')
+plt.title('График к заданию 4')
 plt.xlabel('n')
 plt.ylabel('time')
 plt.legend()

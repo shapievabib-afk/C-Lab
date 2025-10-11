@@ -13,7 +13,7 @@ plt.plot(x, ind1, label='BestSort', marker='o')
 plt.plot(x, ind2, label='WorstSort', marker='s') 
 plt.plot(x, ind3, label='InsertounNormalSort', marker='^')
 
-plt.title('График к заданию 0')
+plt.title('График к заданию 4')
 plt.xlabel('n')
 plt.ylabel('time')
 plt.legend()

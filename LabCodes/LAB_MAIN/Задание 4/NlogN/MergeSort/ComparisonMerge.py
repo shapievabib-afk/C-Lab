@@ -35,11 +35,11 @@ ind3 = [21400
 
 plt.figure(figsize=(10, 6))
 
-plt.plot(x, ind1, label='BestSort', marker='o')
-plt.plot(x, ind2, label='NormSort', marker='s') 
-plt.plot(x, ind3, label='WorstSort', marker='^')
+plt.plot(x, ind1, label='BestMergeSort', marker='o')
+plt.plot(x, ind2, label='NormMergeSort', marker='s') 
+plt.plot(x, ind3, label='WorstMergeSort', marker='^')
 
-plt.title('График к заданию 2')
+plt.title('График к заданию 4')
 plt.xlabel('n')
 plt.ylabel('time')
 plt.legend()

@@ -39,7 +39,7 @@ plt.plot(x, ind1, label='BestComb', marker='o')
 plt.plot(x, ind2, label='WorstComb', marker='s') 
 plt.plot(x, ind3, label='CombSort', marker='^')
 
-plt.title('График к заданию 2')
+plt.title('График к заданию 4')
 plt.xlabel('n')
 plt.ylabel('time')
 plt.legend()
